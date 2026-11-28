@@ -113,6 +113,28 @@ Set `NO_COLOR=1` to disable all colors. The terminal must be at least 30x12; sma
 
 ---
 
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome. For larger changes or new features, please open an issue first to discuss the approach before writing code.
+
+1. Fork the repository and create a branch from `main` (e.g., `git checkout -b fix/short-description` or `feat/short-description`).
+2. Keep pull requests focused on a single change and follow the existing code style.
+3. Run the local checks before opening a PR:
+
+   ```bash
+   make CFLAGS="-std=c99 -O2 -Wall -Wextra -Wpedantic -Werror"
+   make test
+   make test-asan
+   ```
+
+4. Open a Pull Request describing what changed and why (link any related issue).
+
+Keep the zero-dependency pure C99 constraint and ensure clean builds under `-Wall -Wextra -Wpedantic -Werror`.
+
+When reporting bugs, please include steps to reproduce, expected vs. actual behavior, and your environment details (OS, terminal emulator, and compiler version).
+
+---
+
 ## License
 
 Distributed under the [MIT License](LICENSE).
