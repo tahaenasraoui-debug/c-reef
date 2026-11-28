@@ -7,9 +7,7 @@
 ![FPS](https://img.shields.io/badge/Framerate-30%20FPS-00C7B7?style=flat-square)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-**`c-reef`** is a zero-dependency, 30 FPS Linux and Windows terminal ASCII aquarium written in pure **C99**. It features a flicker-free double-buffered ANSI rendering engine, 12 marine species (10 fish + 2 benthic invertebrates) with custom autonomous physics, swaying sinusoidal kelp forests, rising air bubbles, and a built-in **procedural underwater acoustics synthesizer** (100% natural, instrument-free ocean surf and bubble physics on Linux).
-
----
+**`c-reef`** is a zero-dependency, 30 FPS Linux and Windows terminal ASCII aquarium written in pure **C99**. It features a flicker-free double-buffered ANSI rendering engine, 12 marine species (10 fish + 2 benthic invertebrates) with custom autonomous physics, swaying sinusoidal kelp forests, rising air bubbles, and a built-in **procedural underwater acoustics synthesizer** (synthesized ocean surf and bubble audio on Linux with no instruments or external audio files).
 
 ## Visual Preview
 
@@ -30,17 +28,13 @@
 ~._~_o_._.~_@._~_.__.~_._~_O_._~_.__~_._~_._o_~_.__._~_._@_.~_._~_./ /  ||  \ \
 ```
 
----
-
 ## Key Features
 
 * **Zero External Dependencies:** Built strictly with standard C99, `<math.h>`, POSIX system calls (`ioctl`, `sigaction`, `clock_nanosleep`, `write`) on Linux, and native Win32 Console APIs (`ENABLE_VIRTUAL_TERMINAL_PROCESSING`, `SetConsoleOutputCP`, `GetConsoleScreenBufferInfo`, `QueryPerformanceCounter`) on Windows. No `ncurses` required.
-* **Zero-Flicker Alternate Screen Rendering:** Maintains separate 2D character and ANSI color matrices in memory. Renders inside the terminal's alternate screen buffer (`\x1b[?1049h`) with explicit per-row coordinate addressing (`\x1b[row;1H`) and single-pass writes—eliminating flicker and line-wrap scrolling.
-* **True Sprite Transparency & Edge Clipping:** Internal whitespace (`' '`) inside multi-line sprite bounding boxes never overwrites background kelp, rising bubbles, or overlapping fish. Sprites enter and exit terminal borders seamlessly.
+* **Double-Buffered Alternate Screen Rendering:** Maintains separate 2D character and ANSI color matrices in memory. Renders inside the terminal's alternate screen buffer (`\x1b[?1049h`) with explicit per-row coordinate addressing (`\x1b[row;1H`) and single-pass writes—eliminating flicker and line-wrap scrolling.
+* **Sprite Transparency & Edge Clipping:** Internal whitespace (`' '`) inside multi-line sprite bounding boxes never overwrites background kelp, rising bubbles, or overlapping fish. Sprites enter and exit terminal borders cleanly.
 * **Dynamic Terminal Resizing:** Adapts in real time via `SIGWINCH` (`ioctl`) on Linux and console buffer polling (`GetConsoleScreenBufferInfo`) on Windows when you resize or tile your terminal window.
-* **Procedural Halal Ocean Ambience (opt-in with `--sound`, Linux):** Forks a lightweight background PCM synthesizer piped to `aplay` that mathematically generates low-pass filtered brown noise (deep ocean swells) and natural Minnaert bubble resonance—100% free of musical instruments or external audio files. (On Windows, `--sound` prints a note and runs silently.)
-
----
+* **Procedural Ocean Ambience (opt-in with `--sound`, Linux):** Forks a background PCM synthesizer piped to `aplay` generating low-pass filtered brown noise (ocean swells) and Minnaert bubble resonance — no musical instruments (halal) and no external audio files. (On Windows, `--sound` prints a note and runs silently.)
 
 ## Marine Roster & Autonomous Behaviors
 
@@ -54,12 +48,10 @@
 | **6** | **Moray Eel / Ribbon Fish** | 2 lines | Olive Green (`\x1b[32m`) | Undulates per-line with a sinusoidal wave along the lower third of the tank. |
 | **7** | **Swordfish / Marlin** | 4 lines | Deep Ocean Blue (`\x1b[34m`) | High-velocity pelagic swimmer with a long piercing bill. |
 | **8** | **Flatfish / Flounder** | 3 lines | Mottled Gray (`\x1b[90m`) | Skims right above the sand and boulders along the seabed. |
-| **9** | **Sleek Hunter / Pelagic Tuna** | 5 lines | Silver Gray (`\x1b[37m`) | Heavy, fast-moving open-water predator. |
-| **10** | **Great Apex Shark** | 6 lines | Dark Slate (`\x1b[90m`) | Massive, rare slow patrol through the deep/middle water column. |
+| **9** | **Pelagic Tuna** | 5 lines | Silver Gray (`\x1b[37m`) | Heavy, fast-moving open-water predator. |
+| **10** | **Shark** | 6 lines | Dark Slate (`\x1b[90m`) | Massive, rare slow patrol through the deep/middle water column. |
 | **A** | **Deep-Water Squid** | 7 lines | Violet / Purple (`\x1b[35m`) | Propels diagonally upward in bursts before coasting gently downward. |
 | **B** | **Seabed Crab** | 5 lines | Crimson (`\x1b[91m`) | Scuttles along the bottom sand row while snapping its pincers (2-frame animation). |
-
----
 
 ## Windows Download / Releases
 
@@ -71,8 +63,6 @@ Prebuilt static `c-reef.exe` binaries (x86_64) and `SHA256SUMS.txt` are availabl
    .\c-reef.exe
    ```
    *(Procedural ALSA `--sound` audio is Linux-only; on Windows `--sound` prints a short notice and runs silently.)*
-
----
 
 ## Compilation & Usage
 
@@ -111,8 +101,6 @@ Set `NO_COLOR=1` to disable all colors. The terminal must be at least 30x12; sma
 * **Resize Window:** Freely resize or tile your terminal; `c-reef` adapts automatically via `SIGWINCH`.
 * **`Ctrl + C`:** Cleanly terminates the simulation, stops the background audio child process (if `--sound` is on), restores the terminal cursor (`\x1b[?25h`), exits the alternate screen buffer (`\x1b[?1049l`), and resets ANSI styling (`\x1b[0m`).
 
----
-
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome. For larger changes or new features, please open an issue first to discuss the approach before writing code.
@@ -132,8 +120,6 @@ Contributions, bug reports, and feature suggestions are welcome. For larger chan
 Keep the zero-dependency pure C99 constraint and ensure clean builds under `-Wall -Wextra -Wpedantic -Werror`.
 
 When reporting bugs, please include steps to reproduce, expected vs. actual behavior, and your environment details (OS, terminal emulator, and compiler version).
-
----
 
 ## License
 
