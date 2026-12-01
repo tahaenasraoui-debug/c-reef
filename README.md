@@ -11,6 +11,8 @@
 
 ## Visual Preview
 
+![c-reef 30 FPS terminal ASCII aquarium demo](docs/assets/demo.gif)
+
 ```text
                                  /|
    ><>  ><>                 ____/ |_____
@@ -31,10 +33,10 @@
 ## Key Features
 
 * **Zero External Dependencies:** Built strictly with standard C99, `<math.h>`, POSIX system calls (`ioctl`, `sigaction`, `clock_nanosleep`, `write`) on Linux, and native Win32 Console APIs (`ENABLE_VIRTUAL_TERMINAL_PROCESSING`, `SetConsoleOutputCP`, `GetConsoleScreenBufferInfo`, `QueryPerformanceCounter`) on Windows. No `ncurses` required.
-* **Double-Buffered Alternate Screen Rendering:** Maintains separate 2D character and ANSI color matrices in memory. Renders inside the terminal's alternate screen buffer (`\x1b[?1049h`) with explicit per-row coordinate addressing (`\x1b[row;1H`) and single-pass writes—eliminating flicker and line-wrap scrolling.
+* **Double-Buffered Alternate Screen Rendering:** Maintains separate 2D character and ANSI color matrices in memory. Renders inside the terminal's alternate screen buffer (`\x1b[?1049h`) with explicit per-row coordinate addressing (`\x1b[row;1H`) and single-pass writes, eliminating flicker and line-wrap scrolling.
 * **Sprite Transparency & Edge Clipping:** Internal whitespace (`' '`) inside multi-line sprite bounding boxes never overwrites background kelp, rising bubbles, or overlapping fish. Sprites enter and exit terminal borders cleanly.
 * **Dynamic Terminal Resizing:** Adapts in real time via `SIGWINCH` (`ioctl`) on Linux and console buffer polling (`GetConsoleScreenBufferInfo`) on Windows when you resize or tile your terminal window.
-* **Procedural Ocean Ambience (opt-in with `--sound`, Linux):** Forks a background PCM synthesizer piped to `aplay` generating low-pass filtered brown noise (ocean swells) and Minnaert bubble resonance — no musical instruments (halal) and no external audio files. (On Windows, `--sound` prints a note and runs silently.)
+* **Procedural Ocean Ambience (opt-in with `--sound`, Linux):** Forks a background PCM synthesizer piped to `aplay` generating low-pass filtered brown noise (ocean swells) and Minnaert bubble resonance (synthesized acoustics only, no external audio files). (On Windows, `--sound` prints a note and runs silently.)
 
 ## Marine Roster & Autonomous Behaviors
 
