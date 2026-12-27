@@ -55,22 +55,11 @@
 | **A** | **Deep-Water Squid** | 7 lines | Violet / Purple (`\x1b[35m`) | Propels diagonally upward in bursts before coasting gently downward. |
 | **B** | **Seabed Crab** | 5 lines | Crimson (`\x1b[91m`) | Scuttles along the bottom sand row while snapping its pincers (2-frame animation). |
 
-## Windows Download / Releases
-
-Prebuilt static `c-reef.exe` binaries (x86_64) and `SHA256SUMS.txt` are available on the [**Latest GitHub Release**](https://github.com/tahaenasraoui-debug/c-reef/releases/latest).
-
-1. Download `c-reef.exe` from [Releases](https://github.com/tahaenasraoui-debug/c-reef/releases/latest).
-2. Run it in Windows Terminal, PowerShell, or Command Prompt:
-   ```powershell
-   .\c-reef.exe
-   ```
-   *(Procedural ALSA `--sound` audio is Linux-only; on Windows `--sound` prints a short notice and runs silently.)*
-
 ## Compilation & Usage
 
 ### Prerequisites
 * **Linux / POSIX:** A UTF-8 terminal emulator, `gcc` (or `clang`), `make`, and optionally `alsa-utils` (`aplay`) for `--sound`.
-* **Windows / Cross-Compile:** MinGW-w64 (`x86_64-w64-mingw32-gcc`) via `make windows` on Linux or MSYS2 MINGW64 on Windows.
+* **Windows / Cross-Compile:** MinGW-w64 (`x86_64-w64-mingw32-gcc`) via `make windows` on Linux or MSYS2 MINGW64 on Windows. There is no prebuilt `c-reef.exe` yet. On Windows, `--sound` prints a short notice and runs silently.
 
 ### Clone & Build
 ```bash
